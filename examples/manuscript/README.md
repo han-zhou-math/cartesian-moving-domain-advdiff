@@ -55,7 +55,7 @@ Within `examples/manuscript/`, the manufactured convergence data are written to 
 
 ## Provenance
 
-The experiment solvers derive from [YaoLingxing/M2AN_26](https://github.com/YaoLingxing/M2AN_26) and the subsequent revision runs. The 2D revisions started from commit `60f31080deb21423da79b19530254fa374597067`. The revision PDF used to identify these runs has SHA-256 `0518e2df8a4d884b0117fd748031c632757c88cf11ce0f421d35b0c3ece1c0fc`. The public run and postprocessing commands use repository-relative paths. Numerical arrays and build products are generated locally.
+The revision PDF used to identify these runs has SHA-256 `0518e2df8a4d884b0117fd748031c632757c88cf11ce0f421d35b0c3ece1c0fc`. The public run and postprocessing commands use repository-relative paths. Numerical arrays and build products are generated locally.
 
 ## Verification
 

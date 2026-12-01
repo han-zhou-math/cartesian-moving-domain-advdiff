@@ -60,4 +60,4 @@ The two-dimensional command controls the discretization and output schedule. The
 
 ## Manuscript examples
 
-The convergence studies, reference tables and figure-generation commands for *A Cartesian Grid Method for Advection-Diffusion Equations with Robin Boundary Conditions on Moving Domains* are collected in the [manuscript reproduction guide](examples/manuscript/). The solvers derive from the [original M2AN implementation](https://github.com/YaoLingxing/M2AN_26).
+The convergence studies, reference tables and figure-generation commands for *A Cartesian Grid Method for Advection-Diffusion Equations with Robin Boundary Conditions on Moving Domains* are collected in the [manuscript reproduction guide](examples/manuscript/).
