@@ -1,4 +1,4 @@
-# run_spacetime_convergence.py invokes this Makefile in a fresh build directory.
+# Build in a separate directory for each grid size.
 .DEFAULT_GOAL := test_spacetime
 source_dir := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 VPATH := $(source_dir)

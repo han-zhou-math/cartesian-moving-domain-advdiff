@@ -129,5 +129,5 @@ def solve_1d(N, dt, T=1.0, v=0.5, D=1.0, L=2.0):
 if __name__ == "__main__":
     N = 80
     dt = 0.005
-    x, un, ue = solve_1d(N, dt)
-    print(f"L-inf error: {np.abs(un - ue).max():.2e}")
+    x, un, ue, max_err = solve_1d(N, dt)
+    print(f"L-inf error: {max_err:.2e}")

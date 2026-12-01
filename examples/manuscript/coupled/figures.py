@@ -1,6 +1,5 @@
 """Render the panels for revision Figures 6 and 7."""
 import re
-import struct
 from pathlib import Path
 
 import matplotlib
@@ -8,11 +7,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from solvers.fields import read_volume, read_iface_coords
+from .config import LEVELS, SAVE_DT, T_FINAL as T
+
 study = Path(__file__).resolve().parent
 out = study / "figures"
 out.mkdir(exist_ok=True)
-LEVELS = {64: 0.05, 128: 0.0125, 256: 0.003125, 512: 0.00078125}
-C0, SAVE_DT, T = 1.0, 0.05, 3.0
+C0 = 1.0
 TIMES = (0.5, 1.0, 2.0, 3.0)
 PANEL = (2.95, 2.5)
 BLACK, BLUE, ORANGE, VERM, SKY = "#000000", "#0072B2", "#E69F00", "#D55E00", "#56B4E9"
@@ -26,27 +27,6 @@ plt.rcParams.update({
 
 def ddir(n):
     return study / "runs" / f"Data_Manual_{n}"
-
-
-def read_volume(path, n):
-    with open(path, "rb") as f:
-        nx, ny = struct.unpack("ii", f.read(8))
-        assert (nx, ny) == (n, n)
-        u = np.frombuffer(f.read(8 * n * n), dtype=np.float64).reshape((n, n))
-        idf = np.frombuffer(f.read(4 * n * n), dtype=np.int32).reshape((n, n))
-    return u, idf
-
-
-def read_iface_values(path):
-    with open(path, "rb") as f:
-        npts = struct.unpack("i", f.read(4))[0]
-        return np.frombuffer(f.read(8 * npts), dtype=np.float64)
-
-
-def read_iface_coords(path):
-    with open(path) as f:
-        f.readline()
-        return np.loadtxt(f)
 
 
 def snapshots(n=512):

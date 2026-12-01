@@ -1,4 +1,4 @@
-# Invoked by run_coupled.py from a separate build directory for each grid size.
+# Build in a separate directory for each grid size.
 source_dir := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 VPATH := $(source_dir)
 mg_dir := $(source_dir)AdvecDiff2d-noflux

@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
 
-from config import LEVELS
-from figures import read_volume, read_iface_coords, read_iface_values
+from .config import LEVELS
+from solvers.fields import read_volume, read_iface_coords, read_iface_values
 
 root = Path(__file__).resolve().parent
 

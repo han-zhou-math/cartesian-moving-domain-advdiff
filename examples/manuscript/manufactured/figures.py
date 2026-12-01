@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from field_io import read_eulerian_field
+from solvers.fields import read_eulerian_field
 
 campaign = Path(__file__).resolve().parent
 out = campaign / "figures"
@@ -32,8 +32,8 @@ TITLES = {"circle": "Circular interface (interior)",
 def snapshots():
     """One row of four snapshots per case, N = 256."""
     grid, times = 256, (0.2, 0.8, 1.4, 2.0)
-    cases = (("circle", "fixCircleIn", 1, ""), ("star", "fixStarOut", -1, "frun_"))
-    for shape, suite, side, prefix in cases:
+    cases = (("circle", 1, ""), ("star", -1, "frun_"))
+    for shape, side, prefix in cases:
         run = campaign / "runs" / shape / f"N{grid}"
         meta = json.loads((run / "timing.json").read_text())
         assert meta["complete"] and meta["N"] == grid

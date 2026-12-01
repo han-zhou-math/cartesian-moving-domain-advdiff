@@ -8,12 +8,12 @@ root = Path(__file__).resolve().parent
 out = root/"figures"
 out.mkdir(exist_ok=True)
 groups = {
-    2: ("section5_2", ["circle_snapshots"]),
-    3: ("section5_2", ["circle_error", "circle_gmres"]),
-    4: ("section5_2", ["star_snapshots"]),
-    5: ("section5_2", ["star_error", "star_gmres"]),
-    6: ("section5_3", ["coupled_snapshots"]),
-    7: ("section5_3", ["coupled_gmres", "coupled_mass_defect", "coupled_mass_accumulated"]),
+    2: ("manufactured", ["circle_snapshots"]),
+    3: ("manufactured", ["circle_error", "circle_gmres"]),
+    4: ("manufactured", ["star_snapshots"]),
+    5: ("manufactured", ["star_error", "star_gmres"]),
+    6: ("coupled", ["coupled_snapshots"]),
+    7: ("coupled", ["coupled_gmres", "coupled_mass_defect", "coupled_mass_accumulated"]),
 }
 for number, (section, panels) in groups.items():
     files = [root/section/"figures"/(name+".pdf") for name in panels]

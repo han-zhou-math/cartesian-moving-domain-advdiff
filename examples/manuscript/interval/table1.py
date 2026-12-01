@@ -1,5 +1,5 @@
 import numpy as np
-from solver import solve_1d
+from solvers.interval import solve_1d
 import pandas as pd
 
 def compute_order(df, col_x, col_y):

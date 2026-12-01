@@ -48,7 +48,7 @@ contains
     
     ! 1. Save Interface Data (ASCII)
     !    Format: x y nx ny
-    write(filename, '("frun_interface_data_", i4.4, ".dat")') step_num
+    write(filename, '("frun_interface_data_", i0.4, ".dat")') step_num
     open(unit=20, file=trim(filename), status='replace', action='write')
     do i = 1, lag_grid%npts
         write(20, '(4(e22.14,1x))') lag_grid%x(i), lag_grid%y(i), lag_grid%normal(i,1), lag_grid%normal(i,2)
@@ -57,7 +57,7 @@ contains
     
     ! 2. Save Eulerian Field (Binary)
     !    Format: nx, ny (integers), u (real array)
-    write(filename, '("frun_eulerian_field_", i4.4, ".bin")') step_num
+    write(filename, '("frun_eulerian_field_", i0.4, ".bin")') step_num
     open(unit=21, file=trim(filename), form='unformatted', access='stream', status='replace', action='write')
     write(21) eul_grid%nx_grid
     write(21) eul_grid%ny_grid
